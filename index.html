@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <!-- Limita a qué sitios se conecta la app: Claude y el servicio de tasas (js/rates.js). Un servicio nuevo debe agregarse en connect-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://api.anthropic.com https://cdn.jsdelivr.net/npm/@fawazahmed0/ https://*.currency-api.pages.dev; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AL1</title>
   <meta name="description" content="Registro de gastos de viaje y liquidación en lempiras.">

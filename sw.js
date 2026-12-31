@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra sin internet. Las tasas y Claude sí necesitan conexión.
 
-const VERSION = "al1-v5";
+const VERSION = "al1-v6";
 const SHELL = [
   "./",
   "index.html",
@@ -29,8 +29,9 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
+    // Solo borra versiones viejas de AL1: otras apps comparten el mismo dominio.
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("al1-") && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
